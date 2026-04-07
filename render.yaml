@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: rippr
+    runtime: docker
+    plan: starter
+    autoDeploy: true
+    healthCheckPath: /api/health
+    envVars:
+      - key: PORT
+        value: "8000"
+      - key: HOST
+        value: "0.0.0.0"
+      - key: RIPPR_MAX_FILE_AGE_SECONDS
+        value: "3600"
+      - key: RIPPR_CLEANUP_INTERVAL_SECONDS
+        value: "600"
+      - key: WEB_CONCURRENCY
+        value: "2"
+      - key: GUNICORN_THREADS
+        value: "4"
+      - key: GUNICORN_TIMEOUT
+        value: "120"
